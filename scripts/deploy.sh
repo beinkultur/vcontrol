@@ -2,8 +2,11 @@
 #
 # Überträgt den lokalen Stand auf eine Venue-Installation und leert die Caches.
 #
-#   scripts/deploy.sh                       → ipa.vcontrol.eu
+#   scripts/deploy.sh                       → demo.vcontrol.eu
 #   scripts/deploy.sh venue2.vcontrol.eu    → andere Installation, gleicher Code
+#
+# Standardziel war bis zum 03.12.2026 ipa.vcontrol.eu; diese Installation und
+# ce.vcontrol.eu wurden an dem Tag gelöscht. Übrig ist demo.vcontrol.eu.
 #   scripts/deploy.sh --dry-run [venue]     → nur anzeigen, auf dem Server ändert sich nichts
 #
 # Was im Repo gelöscht oder umbenannt wurde, löscht das Skript auch auf dem
@@ -30,7 +33,7 @@ if [ "${1:-}" = "--dry-run" ]; then
     shift
 fi
 
-TARGET="${1:-ipa.vcontrol.eu}"
+TARGET="${1:-demo.vcontrol.eu}"
 HOST="allinkl-eventmanager"
 DIR="/www/htdocs/w0219ff1/${TARGET}"
 MAX_DELETE="${MAX_DELETE:-20}"
