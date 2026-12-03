@@ -19,8 +19,9 @@ class MoneyInput extends TextInput
 
         $this->mask(RawJs::make("\$money(\$input, ',', '.', 2)"))
             ->formatStateUsing(fn (mixed $state): ?string => Money::input($state))
-            // Unlesbares bleibt stehen, damit „numeric“ es meldet
-            ->mutateStateForValidationUsing(fn (mixed $state): mixed => Money::parse($state) ?? (filled($state) ? $state : null))
+            // Unlesbares bleibt stehen, damit „numeric“ es meldet. Als Text („2800.5“): Filament
+            // prüft Textfelder seit 5.12 zusätzlich mit „string“ (Update vom 03.12.2026)
+            ->mutateStateForValidationUsing(fn (mixed $state): mixed => ($amount = Money::parse($state)) !== null ? (string) $amount : (filled($state) ? $state : null))
             ->dehydrateStateUsing(fn (mixed $state): ?float => Money::parse($state))
             ->rule('numeric')
             ->extraInputAttributes(['inputmode' => 'decimal']);

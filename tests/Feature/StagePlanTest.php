@@ -176,7 +176,7 @@ class StagePlanTest extends TestCase
         $this->actingAs($this->admin())
             ->get(EventResource::getUrl('edit', ['record' => $this->event]))
             ->assertOk()
-            ->assertSee('setUpSpaModeUnsavedDataChangesAlert', false);
+            ->assertSee('SpaModeUnsavedDataChangesAlert', false);
     }
 
     public function test_verlinkt_im_workspace(): void

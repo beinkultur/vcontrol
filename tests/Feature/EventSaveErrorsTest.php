@@ -9,6 +9,9 @@ use App\Models\MeterReading;
 use App\Models\Promoter;
 use App\Support\MeterReadings;
 use Filament\Facades\Filament;
+use Filament\Notifications\Livewire\Notifications;
+use Filament\Notifications\Notification;
+use Filament\Notifications\NotificationMailbox;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -76,8 +79,13 @@ class EventSaveErrorsTest extends TestCase
             ->call('save')
             ->assertHasFormErrors(['title' => 'required']);
 
-        $notification = collect(session('filament.claimed_notifications'))->last();
-        $this->assertSame('Nicht gespeichert', $notification['title'] ?? null);
-        $this->assertStringContainsString('Buchung › Daten › Titel:', (string) ($notification['body'] ?? ''));
+        // Seit Filament 5.12 liegen Meldungen im Postfach (NotificationMailbox), nicht mehr in der Sitzung
+        app(NotificationMailbox::class)->flush();
+        $feed = new Notifications();
+        $feed->mount();
+        $feed->pullNotifications();
+        $notification = $feed->notifications->first(fn (Notification $sent): bool => $sent->getTitle() === 'Nicht gespeichert');
+        $this->assertNotNull($notification, 'Meldung „Nicht gespeichert“');
+        $this->assertStringContainsString('Buchung › Daten › Titel:', (string) $notification->getBody());
     }
 }
